@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>geom</title>
+<body><script>
+var f = document.createElement('iframe');
+f.style.cssText = 'width:1280px;height:800px;border:0';
+f.src = 'index.html#page=home';
+document.body.appendChild(f);
+f.onload = function () {
+    setTimeout(function () {
+        var d = f.contentDocument;
+        var w = d.getElementById('home-waves');
+        var c = d.getElementById('wave-canvas');
+        var af = d.getElementById('app-frame');
+        var out = {
+            wrapperClientH: w.clientHeight,
+            wrapperRectTop: Math.round(w.getBoundingClientRect().top),
+            wrapperRectBottom: Math.round(w.getBoundingClientRect().bottom),
+            computedTop: f.contentWindow.getComputedStyle(w).top,
+            computedBottom: f.contentWindow.getComputedStyle(w).bottom,
+            canvasStyleH: c.style.height,
+            canvasAttrH: c.height,
+            frameClientH: af.clientHeight,
+            innerH: f.contentWindow.innerHeight,
+            active: w.className
+        };
+        document.body.textContent = JSON.stringify(out);
+    }, 1500);
+};
+</script></body>

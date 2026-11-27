@@ -42,11 +42,12 @@
     z-index: 1;
 }
 
-/* ASCII swell along the bottom edge of the home viewport (see waves.js) */
+/* ASCII ocean cross-section filling the lower half of the home viewport (see waves.js) */
 .home-waves {
     position: absolute;
     left: 0;
     right: 0;
+    top: 50%;
     bottom: 0;
     z-index: 2;
     line-height: 0;
