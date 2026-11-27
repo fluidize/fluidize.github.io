@@ -58,17 +58,18 @@
                     <div class="filetree-item">
                         <a href="#page=home" class="filetree-link" data-page="home">home</a>
                     </div>
-                    <div class="filetree-nested" id="home-nested">
-                        <div class="filetree-item">
-                            <span class="filetree-nonlink">goose.gif</span>
-                        </div>
+                    <div class="filetree-nested" id="home-nested"></div>
                     <!-- ABOUT SECTION -->
-                    </div>
                     <div class="filetree-item">
                         <a href="#page=about" class="filetree-link" data-page="about">about_me</a>
                     </div>
                     <div class="filetree-nested" id="about-nested">
-                        <span class="filetree-nonlink">about.txt</span>
+                        <div class="filetree-item">
+                            <span class="filetree-nonlink">about.txt</span>
+                        </div>
+                        <div class="filetree-item">
+                            <span class="filetree-nonlink">goose.gif</span>
+                        </div>
                     </div>
                     <!-- PROJECTS SECTION-->
                     <div class="filetree-item">
@@ -142,6 +143,9 @@
                                 <h2>GitHub Contributions - <span id="contrib-total">…</span></h2>
                                 <div class="github-contributions" id="github-contributions" aria-label="GitHub contribution chart"></div>
                             </div>
+                            <div class="about-goose">
+                                <img src="images/goose.gif" alt="" width="96" height="96">
+                            </div>
                         </div>
 
                         <div class="page-content" id="socials-content">
@@ -165,10 +169,9 @@
             </div>
         </main>
 
-        <footer class="footer">
-            <p class="footer-tagline"><a href="https://github.com/Fluidize" target="_blank" rel="noopener noreferrer">@fluidize</a></p>
-            <img src="images/goose.gif" alt="" class="footer-goose" width="96" height="96">
-        </footer>
+        <div class="home-waves" id="home-waves" aria-hidden="true">
+            <canvas id="wave-canvas"></canvas>
+        </div>
     </div>
 
     <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true">
@@ -202,6 +205,7 @@
     <script src="main.js"></script>
     <script src="projects.js"></script>
     <script src="contributions.js"></script>
+    <script src="waves.js"></script>
 </body>
 
 </html>

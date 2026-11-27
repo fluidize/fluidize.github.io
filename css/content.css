@@ -42,6 +42,32 @@
     z-index: 1;
 }
 
+/* ASCII swell along the bottom edge of the home viewport (see waves.js) */
+.home-waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    line-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.home-waves.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0s linear 0s;
+}
+
+.home-waves canvas {
+    display: block;
+}
+
 .home-subtitle {
     color: var(--text-color-secondary);
     font-size: 1.2rem;
@@ -61,6 +87,23 @@
 
 .about-section {
     margin-bottom: 2rem;
+}
+
+.about-goose {
+    position: fixed;
+    /* bottom edge of the app-frame (the "port" border), then straddle the line */
+    right: calc(var(--body-pad-right) + 0.75rem);
+    bottom: var(--body-pad-bottom);
+    transform: translateY(50%);
+    z-index: 90;
+    pointer-events: none;
+    user-select: none;
+}
+
+.about-goose img {
+    display: block;
+    height: clamp(64px, 18vw, 104px);
+    width: auto;
 }
 
 .github-contributions {

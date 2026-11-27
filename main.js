@@ -858,6 +858,8 @@ document.addEventListener('DOMContentLoaded', function () {
             themeColorMeta.setAttribute('content', theme.colors['primary-color']);
         }
         localStorage.setItem('theme', themeId);
+        // Let listeners (e.g. waves.js) re-read the CSS vars immediately
+        window.dispatchEvent(new Event('themechange'));
     }
 
     function cycleTheme() {

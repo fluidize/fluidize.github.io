@@ -43,7 +43,11 @@ body {
     max-height: 100dvh;
     line-height: 1.6;
     margin: 0;
-    padding: var(--bezel);
+    --body-pad-top: var(--bezel);
+    --body-pad-right: var(--bezel);
+    --body-pad-bottom: var(--bezel);
+    --body-pad-left: var(--bezel);
+    padding: var(--body-pad-top) var(--body-pad-right) var(--body-pad-bottom) var(--body-pad-left);
     position: relative;
     overflow: hidden;
     box-sizing: border-box;
@@ -62,6 +66,10 @@ body * {
 
 @media (max-width: 768px) {
     body {
-        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        --body-pad-top: max(12px, env(safe-area-inset-top));
+        --body-pad-right: max(12px, env(safe-area-inset-right));
+        --body-pad-bottom: max(12px, env(safe-area-inset-bottom));
+        --body-pad-left: max(12px, env(safe-area-inset-left));
+        padding: var(--body-pad-top) var(--body-pad-right) var(--body-pad-bottom) var(--body-pad-left);
     }
 }
